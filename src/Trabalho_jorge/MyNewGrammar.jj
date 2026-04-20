@@ -1,0 +1,101 @@
+/**
+ * JavaCC template file created by SF JavaCC plugin 1.5.28+ wizard for JavaCC 1.5.0+
+ */
+options
+{
+  static = true;
+}
+
+PARSER_BEGIN(MyNewGrammar)
+package Trabalho_jorge;
+public class MyNewGrammar
+{
+  public static void main(String args []) throws ParseException
+  {
+    MyNewGrammar parser = new MyNewGrammar(System.in);
+    while (true)
+    {
+      System.out.println("Digite algo");
+      System.out.print("--- > :");
+      try
+      {
+        switch (MyNewGrammar.P()) // AQUI EU TROQUEI PARA P QUE É O NOSSO "MAIN" ;P não esta funcionando por conta da ";"
+        {
+          case 0 : 
+          System.out.println("Funcionou.");
+          break;
+          case 1 : 
+          System.out.println("Vai embora.");
+          break;
+          default : 
+          break;
+        }
+      }
+      catch (Exception e)
+      {
+        System.out.println("ERROU");
+        System.out.println(e.getMessage());
+        MyNewGrammar.ReInit(System.in);
+      }
+      catch (Error e)
+      {
+        System.out.println("Oops.");
+        System.out.println(e.getMessage());
+        break;
+      }
+    }
+  }
+}
+
+PARSER_END(MyNewGrammar)
+
+SKIP : 
+{
+  " "
+| "\r"
+| "\t"
+| "\n"
+}
+
+TOKEN : 
+{
+  < INICIOPROGRAMA : "^^" > 
+| < FINALINSTRUCAO : ":]" > // escrever ":]" no final de uma linha
+| < INICIOBLOCO    : ":)" > 
+| < FIMBLOCO       : ":(" >
+| < INTEIRO        : "<3" >
+| < FLOAT          : "^.^">
+| < BOLEAN         : "U_U">
+} 
+ 
+TOKEN : 
+{ 
+  < DECIMAL  : (< DIGITO >)+ > 
+| < #DIGITO  : [ "0"-"9" ] >
+| < ID       : < LETRA>(< LETRA > | < DIGITO >)* > 
+| < LETRA    : ["A"-"Z"] | ["a"-"z"]> 
+} 
+
+int P() : 
+{}  
+{ 
+<INICIOPROGRAMA> <ID> <FINALINSTRUCAO> <INICIOBLOCO>
+
+(declaracaoVariavel())*
+
+<FIMBLOCO>
+{ return 0;}  
+} 
+
+void declaracaoVariavel() :
+{}
+{
+ tipoDado() < ID > <FINALINSTRUCAO>
+  
+}
+
+void tipoDado() :
+{}
+{
+  < INTEIRO > | < FLOAT > | < BOLEAN >
+}
